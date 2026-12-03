@@ -1,0 +1,46 @@
+# Zomato Order Intelligence Platform
+
+This repository contains the synthetic order data and the Part A cleaning and
+statistical audit for the fictional capstone. The dataset generator is
+deterministic (seed 2026); it uses no real Zomato data or policies.
+
+## Part A reproduction
+
+Install the pinned dependencies and run these commands from the repository
+root:
+
+```text
+python -m pip install -r requirements.txt
+python data/generate_data.py
+python scripts/partA_clean_and_audit.py
+```
+
+The audit script writes the reproducible train/test splits and their
+train-imputed counterparts to `data/`, and writes the computed analysis to
+`reports/partA_data_audit.md`. The split is stratified by cancellation using
+seed 42. All learned imputation values and outlier fences are fit on training
+data only.
+
+## Data dictionary
+
+| File | Columns and meaning |
+|---|---|
+| `orders.csv` (raw, deliberately dirty) | `order_id` identifier; `customer_id` joins to customers; `restaurant_id` joins to restaurants; `order_ts` order time in year-first or day-first text format; `city` with inconsistent case, spaces, and “Bangalore” spelling; `items` item count; `order_value_inr` basket value in INR, sometimes text such as `INR 1,240`; `distance_km` restaurant-to-customer distance; `prep_time_min` kitchen preparation time; `rider_load` orders already assigned to the rider; `weather` (`clear`, `rain`, `heavy_rain`, or text `NA`); `payment_mode`; `promo_used` (0/1); `delivery_time_min` ETA target; `cancelled` cancellation target; `refund_issued` post-outcome field that must not be used as a model input. |
+| `restaurants.csv` | `restaurant_id`, `cuisine`, `rating`, `avg_prep_min`, `price_tier` (1 to 3). |
+| `customers.csv` | `customer_id`, `city`, `monthly_orders`, `avg_order_value_inr`, `promo_share`, `late_night_share`; three latent behavioural segments. |
+| `interactions.csv` | `user_id`, `restaurant_id`, `rating` (1 to 5); this is a separate rating panel, not the customer IDs in `customers.csv`. |
+| `tickets.csv` | `ticket_id`, `text`, `category` (`delivery_delay`, `refund`, `wrong_item`, `payment_failure`, `food_quality`, `account`). |
+| `help_center.json` | 18 policy documents, each with `doc_id` and `text`. |
+| `golden_set.json` | 16 retrieval questions, each with `question` and the expected `expected_doc_id`. |
+| `anomaly_truth.csv` | `order_id` for the 120 injected abnormal baskets; reserved for anomaly-detector evaluation. |
+| `train.csv`, `test.csv` | Cleaned order rows with training-derived `is_value_outlier` flags; original missing values are retained. |
+| `train_imputed.csv`, `test_imputed.csv` | The same split with missing values filled using medians and weather mode fit on training rows only. |
+
+## Part A files
+
+- `src/cleaning.py` implements the four auditable cleaning steps, training-only
+  IQR outlier flags, and train-fitted imputation.
+- `scripts/partA_clean_and_audit.py` recreates the split, joins reference data,
+  verifies NumPy calculations against pandas, runs the hypothesis tests, and
+  writes the audit report.
+- `reports/partA_data_audit.md` contains the results from the most recent run.
