@@ -44,3 +44,17 @@ data only.
   verifies NumPy calculations against pandas, runs the hypothesis tests, and
   writes the audit report.
 - `reports/partA_data_audit.md` contains the results from the most recent run.
+
+## Part B reproduction
+
+After Part A has produced `data/train_imputed.csv` and `data/test_imputed.csv`,
+run:
+
+```text
+python scripts/partB_model_pipeline.py
+```
+
+This trains delivery and cancellation models, builds a restaurant recommender,
+evaluates basket anomalies, and trains the support assistant. Results are
+written to `reports/partB_model_report.md` and reusable `.joblib` artifacts are
+written to `models/`.
