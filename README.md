@@ -58,3 +58,18 @@ This trains delivery and cancellation models, builds a restaurant recommender,
 evaluates basket anomalies, and trains the support assistant. Results are
 written to `reports/partB_model_report.md` and reusable `.joblib` artifacts are
 written to `models/`.
+
+## Part C reproduction
+
+After Part A has produced `data/train_imputed.csv` and `data/test_imputed.csv`,
+run:
+
+```text
+python scripts/partC_customer_intelligence.py
+```
+
+This fits a three-cluster customer segmentation model, retrains basket anomaly
+detection on the order test split, and builds a mean-centred restaurant
+collaborative filter. Results are written to
+`reports/partC_customer_intelligence.md`, customer assignments are written to
+`data/customer_segments.csv`, and reusable models are written to `models/`.
