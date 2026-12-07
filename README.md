@@ -73,3 +73,19 @@ detection on the order test split, and builds a mean-centred restaurant
 collaborative filter. Results are written to
 `reports/partC_customer_intelligence.md`, customer assignments are written to
 `data/customer_segments.csv`, and reusable models are written to `models/`.
+
+## Part D reproduction
+
+After Part A has produced the data and the support policy/golden-set JSON files,
+run:
+
+```text
+python scripts/partD_support_assistant.py
+```
+
+This trains a ticket-category classifier, builds a grounded policy retriever,
+applies PII/prompt-injection guardrails, and evaluates the golden set and
+guardrail cases. Results are written to
+`reports/partD_support_assistant.md`; reusable support artifacts are written to
+`models/support_ticket_classifier.joblib` and
+`models/support_retriever.joblib`.
