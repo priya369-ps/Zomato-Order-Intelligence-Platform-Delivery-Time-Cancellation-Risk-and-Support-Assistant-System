@@ -1,0 +1,182 @@
+{
+  "registry_version": "1.0.0",
+  "created_at": "2026-12-09T11:10:26.027636+00:00",
+  "training_seed": 42,
+  "artifacts": {
+    "delivery": {
+      "filename": "delivery_model.joblib",
+      "sha256": "a5bd386bbd79b878a0729f47143f91ec89e645ea92b635ff7b6597b68f8c9a52",
+      "status": "ready"
+    },
+    "cancellation": {
+      "filename": "cancellation_model.joblib",
+      "sha256": "396f4847cde38a2977a34a5c5ece4f2a0fac4ab609eeca3d422d9eb47a2318fa",
+      "status": "ready"
+    },
+    "anomaly": {
+      "filename": "anomaly_detector.joblib",
+      "sha256": "32fbee5472561e43a948875c216059b21bd3a7838254f28c4ee70fd2a8068eeb",
+      "status": "ready"
+    },
+    "recommender": {
+      "filename": "recommender.joblib",
+      "sha256": "966f8b472ba0162ac41e4de37c2654d27b304518314ec72253193d653fd4b49e",
+      "status": "ready"
+    },
+    "support_classifier": {
+      "filename": "support_ticket_classifier.joblib",
+      "sha256": "e63d526cdf4f254b7316436a07ed92c4c5a6cc2aa04eb2dec4dd56613b2c702f",
+      "status": "ready"
+    },
+    "support_retriever": {
+      "filename": "support_retriever.joblib",
+      "sha256": "396e081406ef6920a02a1f7fb77485fd0298d5700456a84f9e89500d5d1eace1",
+      "status": "ready"
+    }
+  },
+  "monitoring": {
+    "drift": {
+      "threshold": 0.25,
+      "alert": false,
+      "features": [
+        {
+          "feature": "items",
+          "psi": 0.0047546092298833545,
+          "drifted": false
+        },
+        {
+          "feature": "order_value_inr",
+          "psi": 0.002141382252764603,
+          "drifted": false
+        },
+        {
+          "feature": "distance_km",
+          "psi": 0.0032814641284971196,
+          "drifted": false
+        },
+        {
+          "feature": "prep_time_min",
+          "psi": 0.004293381679433987,
+          "drifted": false
+        },
+        {
+          "feature": "rider_load",
+          "psi": 0.0015530783170044358,
+          "drifted": false
+        },
+        {
+          "feature": "promo_used",
+          "psi": 0.00030773967067813696,
+          "drifted": false
+        },
+        {
+          "feature": "restaurant_rating",
+          "psi": 0.0036635659029583875,
+          "drifted": false
+        },
+        {
+          "feature": "restaurant_avg_prep_min",
+          "psi": 0.00395223509579428,
+          "drifted": false
+        },
+        {
+          "feature": "restaurant_price_tier",
+          "psi": 0.00022294778265989713,
+          "drifted": false
+        },
+        {
+          "feature": "customer_monthly_orders",
+          "psi": 0.008223428626615337,
+          "drifted": false
+        },
+        {
+          "feature": "customer_avg_order_value_inr",
+          "psi": 0.006331222319308212,
+          "drifted": false
+        },
+        {
+          "feature": "customer_promo_share",
+          "psi": 0.008873705970950057,
+          "drifted": false
+        },
+        {
+          "feature": "customer_late_night_share",
+          "psi": 0.0072653358988820395,
+          "drifted": false
+        },
+        {
+          "feature": "city",
+          "psi": 0.002263962115720812,
+          "drifted": false
+        },
+        {
+          "feature": "weather",
+          "psi": 0.000600858305358197,
+          "drifted": false
+        },
+        {
+          "feature": "payment_mode",
+          "psi": 0.001161150176586235,
+          "drifted": false
+        },
+        {
+          "feature": "cuisine",
+          "psi": 0.005215420601076328,
+          "drifted": false
+        }
+      ]
+    },
+    "fairness": {
+      "applicable": true,
+      "slices": [
+        {
+          "city": "Bengaluru",
+          "count": 518,
+          "roc_auc": 0.7891283973758201,
+          "false_positive_rate": 0.28865979381443296,
+          "false_negative_rate": 0.2727272727272727
+        },
+        {
+          "city": "Delhi",
+          "count": 450,
+          "roc_auc": 0.8270117647058823,
+          "false_positive_rate": 0.2235294117647059,
+          "false_negative_rate": 0.32
+        },
+        {
+          "city": "Hyderabad",
+          "count": 426,
+          "roc_auc": 0.8708416572570138,
+          "false_positive_rate": 0.21914357682619648,
+          "false_negative_rate": 0.1724137931034483
+        },
+        {
+          "city": "Mumbai",
+          "count": 525,
+          "roc_auc": 0.7929644048943271,
+          "false_positive_rate": 0.3245967741935484,
+          "false_negative_rate": 0.2413793103448276
+        },
+        {
+          "city": "Pune",
+          "count": 473,
+          "roc_auc": 0.8017728093947606,
+          "false_positive_rate": 0.26157407407407407,
+          "false_negative_rate": 0.2926829268292683
+        }
+      ],
+      "false_positive_rate_spread": 0.1054531973673519
+    }
+  },
+  "responsible_ai": {
+    "pii_redaction": true,
+    "prompt_injection_guardrail": true,
+    "support_grounding_required": true,
+    "human_escalation_enabled": true,
+    "notes": [
+      "Cancellation predictions are decision support and must not automatically deny an order.",
+      "Support answers are synthesized only from approved local policy documents.",
+      "City is used only for slicing fairness and is not a customer-segmentation feature."
+    ]
+  }
+}

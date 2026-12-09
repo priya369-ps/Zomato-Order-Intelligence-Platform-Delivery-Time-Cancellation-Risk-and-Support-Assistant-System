@@ -89,3 +89,18 @@ guardrail cases. Results are written to
 `reports/partD_support_assistant.md`; reusable support artifacts are written to
 `models/support_ticket_classifier.joblib` and
 `models/support_retriever.joblib`.
+
+## Part E reproduction
+
+After Parts B, C, and D have produced the model artifacts, run:
+
+```text
+python scripts/partE_serving_monitoring.py
+python -m uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+Part E creates `models/model_registry.json`, writes the serving and monitoring
+evidence to `reports/partE_serving_monitoring.md`, and exposes health,
+prediction, recommendation, and grounded-support HTTP endpoints. Docker can
+also start the API with `docker build -t zomato-intelligence .` followed by
+`docker run --rm -p 8000:8000 zomato-intelligence`.
