@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "created_at": "2026-12-09T11:10:26.027636+00:00",
+  "created_at": "2026-12-12T05:33:23.605533+00:00",
   "training_seed": 42,
   "artifacts": {
     "delivery": {
@@ -25,12 +25,12 @@
     },
     "support_classifier": {
       "filename": "support_ticket_classifier.joblib",
-      "sha256": "e63d526cdf4f254b7316436a07ed92c4c5a6cc2aa04eb2dec4dd56613b2c702f",
+      "sha256": "fd57cbba13041b7584f93c8e429796589b90e10b81201b69b4b417c9876d03da",
       "status": "ready"
     },
     "support_retriever": {
       "filename": "support_retriever.joblib",
-      "sha256": "396e081406ef6920a02a1f7fb77485fd0298d5700456a84f9e89500d5d1eace1",
+      "sha256": "8d73bb9945c360af022cf9f0b5140efe897e74642f86f341e8c5163142d4e902",
       "status": "ready"
     }
   },
