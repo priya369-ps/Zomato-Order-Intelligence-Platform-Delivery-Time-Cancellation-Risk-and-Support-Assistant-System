@@ -17,8 +17,8 @@ in `models/model_registry.json`, and exposes one consistent interface for predic
 | cancellation | READY | 396f4847cde38a29... |
 | anomaly | READY | 32fbee5472561e43... |
 | recommender | READY | 966f8b472ba0162a... |
-| support_classifier | READY | e63d526cdf4f254b... |
-| support_retriever | READY | 396e081406ef6920... |
+| support_classifier | READY | fd57cbba13041b75... |
+| support_retriever | READY | 8d73bb9945c360af... |
 
 ### API endpoints
 
