@@ -4,7 +4,7 @@
 
 Run `python scripts/partA_clean_and_audit.py` from the repository root. The raw orders were read with `keep_default_na=False, na_values=['']` so the literal `NA` weather values remain text until cleaning step 2. The cleaned data were split before exploratory statistics using an 80/20 shuffled split, seed 42, stratified on `cancelled`. Every fence, imputation value, exploratory statistic, and hypothesis test below uses the training split only; the test split is used only to receive the training-derived outlier flags and imputation values.
 
-Reference environment: pandas 2.3.3, NumPy 1.26.4. Cleaned row count: **11,960**.
+Reference environment: pandas 3.0.3, NumPy 2.4.4. Cleaned row count: **11,960**.
 
 ## Cleaning log
 
