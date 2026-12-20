@@ -1,4 +1,6 @@
 {
-  "threshold": 0.5,
-  "selection_method": "default 0.5; rerun cost analysis in partB_model_pipeline.py"
+  "threshold": 0.6200000000000001,
+  "cost_rule": "120*FN + 15*FP per order, INR per 1000",
+  "threshold_selection": "minimum out-of-fold training cost",
+  "test_used_for_selection": false
 }
