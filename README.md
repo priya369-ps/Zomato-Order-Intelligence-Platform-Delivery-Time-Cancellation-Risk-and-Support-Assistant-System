@@ -119,3 +119,16 @@ The PyTorch cancellation challenger is written to `models/cancel_mlp.pt`;
 the named ETA/cancellation aliases are `models/eta_pipeline.joblib` and
 `models/cancel_pipeline.joblib`. The FastAPI package entry point is
 `app/main.py` (`uvicorn app:app` or `uvicorn app.main:app`).
+
+## Free-path and fallback choices
+
+- The support retrieval implementation uses TF-IDF cosine similarity as the
+  dense embedding fallback and a deterministic top-policy retriever. A
+  cross-encoder is not downloaded; re-ranked results are reported identical
+  to the candidate ranking when unavailable.
+- The language-model/generative answer path uses the deterministic grounded
+  stub allowed by the brief: it returns retrieved policy text rather than
+  requiring an account-gated model.
+- Docker was not assumed available; the Dockerfile is included and the API
+  can be run locally with Uvicorn. The local stack is pinned in
+  `requirements.txt`.
