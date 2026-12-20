@@ -1,0 +1,4 @@
+{
+  "threshold": 0.5,
+  "selection_method": "default 0.5; rerun cost analysis in partB_model_pipeline.py"
+}
