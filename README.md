@@ -104,3 +104,18 @@ evidence to `reports/partE_serving_monitoring.md`, and exposes health,
 prediction, recommendation, and grounded-support HTTP endpoints. Docker can
 also start the API with `docker build -t zomato-intelligence .` followed by
 `docker run --rm -p 8000:8000 zomato-intelligence`.
+
+## Required stage entry points and neural challenger
+
+```text
+python scripts/partB_eta.py
+python scripts/partB_cancel.py
+python scripts/partB_neural.py
+python scripts/partD_build_index.py
+python tests/api_checks.py
+```
+
+The PyTorch cancellation challenger is written to `models/cancel_mlp.pt`;
+the named ETA/cancellation aliases are `models/eta_pipeline.joblib` and
+`models/cancel_pipeline.joblib`. The FastAPI package entry point is
+`app/main.py` (`uvicorn app:app` or `uvicorn app.main:app`).
