@@ -12,3 +12,11 @@ Accuracy is misleading for a rare positive class, and ROC-AUC can hide poor prec
 - Test TN/FP/FN/TP: (np.int64(1911), np.int64(324), np.int64(67), np.int64(90))
 
 Threshold selection used 5-fold stratified out-of-fold training probabilities only; the test set was used only for final reporting. False negatives cost INR 120 and false positives INR 15.
+
+## Human-oversight bands
+
+| Probability band | Action | Orders per 1,000 test orders | Cost implication |
+|---|---|---:|---|
+| Below 0.62 | No action | 826.9 | Lowest-cost routine orders; residual false-negative risk remains |
+| 0.62 to below 0.77 | Proactive confirmation message | 95.7 | False-positive confirmation cost; may reduce cancellations |
+| 0.77 and above | Human support call | 77.3 | Highest outreach cost; targeted review for highest-risk orders |
