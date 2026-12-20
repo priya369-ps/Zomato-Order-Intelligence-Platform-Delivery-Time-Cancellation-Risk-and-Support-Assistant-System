@@ -59,5 +59,5 @@ Checkpoint reload assertion: passed (max logit difference <= 1e-6).
 
 ## Test comparison
 - Neural PR-AUC: 0.2217
-- Neural precision/recall/cost: 0.1500 / 0.5924 / 6515.47 INR per 1,000 orders
+- Neural precision/recall/cost: 0.0664 / 1.0000 / 13833.61 INR per 1,000 orders
 - Serve the tree model unless the cost-recall comparison favors the network; the tree is preferable when close because it is more interpretable and easier to operate. This provisional recommendation uses the fixed Stage 2 cost threshold and does not tune on test.
