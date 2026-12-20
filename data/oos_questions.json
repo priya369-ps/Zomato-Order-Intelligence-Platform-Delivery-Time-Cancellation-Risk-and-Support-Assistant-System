@@ -1,0 +1,4 @@
+[
+  {"question": "My promo codes are not stacking. Is that allowed?", "expected_doc_id": "ZPOL-PR-01"},
+  {"question": "Can my cancelled order be refunded to my original wallet?", "expected_doc_id": "ZPOL-RF-02"}
+]

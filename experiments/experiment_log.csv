@@ -1,0 +1,6 @@
+experiment_id,part,description,status
+eta-baseline,B,mean baseline and linear/RF candidates,complete
+cancel-cost,B,business-cost threshold analysis,complete
+cancel-neural,B,PyTorch MLP challenger,complete
+customer-intelligence,C,K selection, anomaly, and recommender,complete
+support-d,D,triage and grounded retrieval,complete

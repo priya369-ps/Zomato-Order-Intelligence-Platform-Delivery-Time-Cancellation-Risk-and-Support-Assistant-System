@@ -1,0 +1,1 @@
+Examples: late order -> delivery_delay; missing refund -> refund; wrong dish -> wrong_item; debit failed -> payment_failure; stale food -> food_quality; login -> account.

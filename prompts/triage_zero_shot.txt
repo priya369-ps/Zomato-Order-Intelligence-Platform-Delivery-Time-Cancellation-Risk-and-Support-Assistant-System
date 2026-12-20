@@ -1,0 +1,1 @@
+Classify the ticket into exactly one of: delivery_delay, refund, wrong_item, payment_failure, food_quality, account.
