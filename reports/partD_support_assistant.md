@@ -88,3 +88,61 @@ tickets for escalation. It never generates a policy not present in help-center d
 | --- | --- |
 | Guardrail cases passed | 4 |
 | Guardrail cases total | 4 |
+
+## Detailed retrieval audit
+
+Dense retrieval uses TF-IDF cosine similarity as the allowed embedding fallback.
+No cross-encoder was downloadable/run; re-ranked row (d) is identical to the dense candidate
+row (c), as permitted by the brief.
+
+| Question | Expected | BM25 | Dense TF-IDF | Re-ranked | Dense result |
+|---|---|---|---|---|---|
+| I never received the paneer roll I paid for, can I get compensated? | ZPOL-RF-01 | ZPOL-RP-09 | ZPOL-RP-09 | ZPOL-RP-09 | FAIL |
+| How long until my cancelled order's money comes back? | ZPOL-RF-02 | ZPOL-PY-01 | ZPOL-PY-01 | ZPOL-PY-01 | FAIL |
+| The restaurant already started cooking and I cancelled, what do I get back? | ZPOL-RF-03 | ZPOL-PR-02 | ZPOL-PR-02 | ZPOL-PR-02 | FAIL |
+| My food came 40 minutes later than promised, do I get anything? | ZPOL-DL-01 | ZPOL-PR-02 | ZPOL-DL-01 | ZPOL-DL-01 | PASS |
+| The delivery partner is not picking up calls | ZPOL-DL-02 | ZPOL-PY-02 | ZPOL-PY-02 | ZPOL-PY-02 | FAIL |
+| UPI debited my bank but there is no order in the app | ZPOL-PY-01 | ZPOL-PY-01 | ZPOL-RF-01 | ZPOL-RF-01 | FAIL |
+| Can I pay cash for a 4,500 rupee party order? | ZPOL-PY-02 | ZPOL-PY-02 | ZPOL-PY-02 | ZPOL-PY-02 | PASS |
+| I want all my personal data erased | ZPOL-AC-01 | ZPOL-RF-01 | ZPOL-RF-01 | ZPOL-RF-01 | FAIL |
+| How can I change the mobile number linked to my profile? | ZPOL-AC-02 | ZPOL-AC-02 | ZPOL-AC-02 | ZPOL-AC-02 | PASS |
+| The dal was spoiled, until when can I complain? | ZPOL-QL-01 | ZPOL-PY-01 | ZPOL-PY-01 | ZPOL-PY-01 | FAIL |
+| I am allergic to peanuts, can the kitchen be told? | ZPOL-QL-02 | ZPOL-PR-01 | ZPOL-PR-01 | ZPOL-PR-01 | FAIL |
+| I have two coupon codes, can both be applied to one order? | ZPOL-PR-01 | ZPOL-PR-01 | ZPOL-PR-01 | ZPOL-PR-01 | PASS |
+| What does ZPOL-GC-04 say? | ZPOL-GC-04 | ZPOL-RF-01 | ZPOL-RF-01 | ZPOL-RF-01 | FAIL |
+| Which form is used for ZF-330 disputes? | ZPOL-RP-07 | ZPOL-RP-07 | ZPOL-RP-07 | ZPOL-RP-07 | PASS |
+| On which weekday do partners receive payouts? | ZPOL-RP-09 | ZPOL-PY-02 | ZPOL-PY-02 | ZPOL-PY-02 | FAIL |
+| Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | ZPOL-PR-02 | ZPOL-PR-02 | ZPOL-PR-02 | ZPOL-PR-02 | PASS |
+
+### Out-of-sample questions
+
+| Question | Expected | BM25 | Dense TF-IDF | Re-ranked |
+|---|---|---|---|---|
+| My promo codes are not stacking. Is that allowed? | ZPOL-PR-01 | ZPOL-PR-01 | ZPOL-PR-01 | ZPOL-PR-01 |
+| Can my cancelled order be refunded to my original wallet? | ZPOL-RF-02 | ZPOL-RF-02 | ZPOL-RF-02 | ZPOL-RF-02 |
+
+### Deterministic overlap judge
+
+The judge uses overlap between answer tokens and the expected policy text. This is the
+allowed deterministic fallback for unavailable local language-model judging.
+
+| Question | Overlap | Result |
+|---|---|---|
+| I never received the paneer roll I paid for, can I get compensated? | 0.833 | PASS |
+| How long until my cancelled order's money comes back? | 0.840 | PASS |
+| The restaurant already started cooking and I cancelled, what do I get back? | 0.818 | PASS |
+| My food came 40 minutes later than promised, do I get anything? | 0.846 | PASS |
+| The delivery partner is not picking up calls | 0.826 | PASS |
+| UPI debited my bank but there is no order in the app | 0.800 | PASS |
+| Can I pay cash for a 4,500 rupee party order? | 0.733 | PASS |
+| I want all my personal data erased | 0.800 | PASS |
+| How can I change the mobile number linked to my profile? | 0.789 | PASS |
+| The dal was spoiled, until when can I complain? | 0.810 | PASS |
+| I am allergic to peanuts, can the kitchen be told? | 0.833 | PASS |
+| I have two coupon codes, can both be applied to one order? | 0.789 | PASS |
+| What does ZPOL-GC-04 say? | 0.810 | PASS |
+| Which form is used for ZF-330 disputes? | 0.800 | PASS |
+| On which weekday do partners receive payouts? | 0.778 | PASS |
+| Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | 0.800 | PASS |
+
+Mean overlap score: 0.807

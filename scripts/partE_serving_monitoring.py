@@ -22,6 +22,7 @@ from src.parte import (
     cancellation_fairness_report,
     monitor_drift,
 )
+from mlops.pipeline_gates import evaluate_release_gates
 
 
 SEED = 42
@@ -47,6 +48,7 @@ def main() -> None:
 
     registry = ModelRegistry(ROOT)
     health = registry.health()
+    release_gates = evaluate_release_gates(ROOT)
     missing = [
         name for name, details in health["artifacts"].items()
         if not details["available"]
@@ -147,6 +149,7 @@ def main() -> None:
                 "City is used only for slicing fairness and is not a customer-segmentation feature.",
             ],
         },
+        "release_gates": release_gates,
     }
     Path("models/model_registry.json").write_text(
         json.dumps(manifest, indent=2),
@@ -224,6 +227,13 @@ def main() -> None:
                 ["Overall drift alert", "YES" if drift["alert"] else "NO"],
                 ["Drift threshold", drift["threshold"]],
             ],
+        ),
+        "",
+        "## Release gates",
+        "",
+        markdown_table(
+            ["Gate", "Status"],
+            [[name, "PASS" if value else "FAIL"] for name, value in release_gates.items()],
         ),
         "",
         "## 3. Responsible AI and fairness",

@@ -17,8 +17,8 @@ in `models/model_registry.json`, and exposes one consistent interface for predic
 | cancellation | READY | 396f4847cde38a29... |
 | anomaly | READY | 32fbee5472561e43... |
 | recommender | READY | 966f8b472ba0162a... |
-| support_classifier | READY | b0088f3157744d45... |
-| support_retriever | READY | 3321db5ab1d40bbc... |
+| support_classifier | READY | 8854f2e4692da11b... |
+| support_retriever | READY | 404d43db7ea28d86... |
 
 ### API endpoints
 
@@ -61,6 +61,16 @@ before retraining or rollout.
 | --- | --- |
 | Overall drift alert | NO |
 | Drift threshold | 0.25 |
+
+## Release gates
+
+| Gate | Status |
+| --- | --- |
+| artifact_availability | PASS |
+| dockerfile_or_container_fallback | PASS |
+| api_and_smoke_test_entry | PASS |
+| model_files_under_25_mb | PASS |
+| passed | PASS |
 
 ## 3. Responsible AI and fairness
 

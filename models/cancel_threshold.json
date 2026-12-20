@@ -1,6 +1,7 @@
 {
-  "threshold": 0.6200000000000001,
+  "threshold": 0.1,
   "cost_rule": "120*FN + 15*FP per order, INR per 1000",
-  "threshold_selection": "minimum out-of-fold training cost",
-  "test_used_for_selection": false
+  "threshold_selection": "minimum 0.05-0.95 out-of-fold training cost",
+  "test_used_for_selection": false,
+  "selected_approach": "logistic default"
 }

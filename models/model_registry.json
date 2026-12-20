@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "created_at": "2026-12-20T16:30:13.483605+00:00",
+  "created_at": "2026-12-20T17:31:23.309493+00:00",
   "training_seed": 42,
   "artifacts": {
     "delivery": {
@@ -25,12 +25,12 @@
     },
     "support_classifier": {
       "filename": "support_ticket_classifier.joblib",
-      "sha256": "b0088f3157744d45f0f2f1a1c0ce4ce8b178017f170bfbf237802b9745fac725",
+      "sha256": "8854f2e4692da11b0e98f84aced534c7b9461d9b1e533133cca54a5daccab60c",
       "status": "ready"
     },
     "support_retriever": {
       "filename": "support_retriever.joblib",
-      "sha256": "3321db5ab1d40bbcb42027fad432400b36b1d8c95165419045caeeef76b33c12",
+      "sha256": "404d43db7ea28d861c9387efe421955fc379a1496d618ef8b488d88124bfe12a",
       "status": "ready"
     }
   },
@@ -178,5 +178,12 @@
       "Support answers are synthesized only from approved local policy documents.",
       "City is used only for slicing fairness and is not a customer-segmentation feature."
     ]
+  },
+  "release_gates": {
+    "artifact_availability": true,
+    "dockerfile_or_container_fallback": true,
+    "api_and_smoke_test_entry": true,
+    "model_files_under_25_mb": true,
+    "passed": true
   }
 }
