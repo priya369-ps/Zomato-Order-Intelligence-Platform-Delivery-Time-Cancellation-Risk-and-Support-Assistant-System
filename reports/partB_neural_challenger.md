@@ -1,74 +1,63 @@
-# Part B — Predictive, Recommender, and Support Models
+# Stage 3 — Neural cancellation challenger
 
-## Reproducibility
+Architecture: input -> Linear(64) -> BatchNorm -> ReLU -> Linear(32) -> BatchNorm -> ReLU -> Linear(1). The output has no batch normalisation. Hidden Linear weights use He/Kaiming initialisation.
 
-Run `python scripts/partB_model_pipeline.py` from the repository root. Model seed: **42**. The Part A train/test split and imputation are reused.
+Checkpoint reload assertion: passed (max logit difference <= 1e-6).
 
-## 1. Delivery-time prediction
+| Epoch | Loss | Validation PR-AUC | Learning rate |
+|---:|---:|---:|---:|
+| 1 | 1.410358 | 0.079656 | 0.00100000 |
+| 2 | 1.385940 | 0.081829 | 0.00100000 |
+| 3 | 1.362764 | 0.085032 | 0.00100000 |
+| 4 | 1.340963 | 0.088062 | 0.00100000 |
+| 5 | 1.320370 | 0.091955 | 0.00100000 |
+| 6 | 1.301000 | 0.095153 | 0.00070000 |
+| 7 | 1.288185 | 0.097938 | 0.00070000 |
+| 8 | 1.275946 | 0.101388 | 0.00070000 |
+| 9 | 1.264290 | 0.105288 | 0.00070000 |
+| 10 | 1.253175 | 0.109001 | 0.00070000 |
+| 11 | 1.242598 | 0.111814 | 0.00049000 |
+| 12 | 1.235524 | 0.114652 | 0.00049000 |
+| 13 | 1.228714 | 0.117582 | 0.00049000 |
+| 14 | 1.222134 | 0.119790 | 0.00049000 |
+| 15 | 1.215790 | 0.122695 | 0.00049000 |
+| 16 | 1.209697 | 0.124668 | 0.00034300 |
+| 17 | 1.205577 | 0.126743 | 0.00034300 |
+| 18 | 1.201569 | 0.128661 | 0.00034300 |
+| 19 | 1.197656 | 0.130429 | 0.00034300 |
+| 20 | 1.193837 | 0.131497 | 0.00034300 |
+| 21 | 1.190108 | 0.132938 | 0.00024010 |
+| 22 | 1.187543 | 0.134629 | 0.00024010 |
+| 23 | 1.185015 | 0.136041 | 0.00024010 |
+| 24 | 1.182523 | 0.137370 | 0.00024010 |
+| 25 | 1.180067 | 0.138702 | 0.00024010 |
+| 26 | 1.177643 | 0.139838 | 0.00016807 |
+| 27 | 1.175964 | 0.140396 | 0.00016807 |
+| 28 | 1.174298 | 0.142251 | 0.00016807 |
+| 29 | 1.172649 | 0.145117 | 0.00016807 |
+| 30 | 1.171015 | 0.145777 | 0.00016807 |
+| 31 | 1.169398 | 0.146366 | 0.00011765 |
+| 32 | 1.168276 | 0.146915 | 0.00011765 |
+| 33 | 1.167162 | 0.147295 | 0.00011765 |
+| 34 | 1.166056 | 0.147711 | 0.00011765 |
+| 35 | 1.164955 | 0.148178 | 0.00011765 |
+| 36 | 1.163861 | 0.148616 | 0.00008235 |
+| 37 | 1.163100 | 0.148829 | 0.00008235 |
+| 38 | 1.162341 | 0.149036 | 0.00008235 |
+| 39 | 1.161584 | 0.149229 | 0.00008235 |
+| 40 | 1.160831 | 0.149363 | 0.00008235 |
+| 41 | 1.160080 | 0.149599 | 0.00005765 |
+| 42 | 1.159556 | 0.149629 | 0.00005765 |
+| 43 | 1.159033 | 0.150088 | 0.00005765 |
+| 44 | 1.158512 | 0.150221 | 0.00005765 |
+| 45 | 1.157992 | 0.150506 | 0.00005765 |
+| 46 | 1.157472 | 0.150814 | 0.00004035 |
+| 47 | 1.157108 | 0.151021 | 0.00004035 |
+| 48 | 1.156745 | 0.151290 | 0.00004035 |
+| 49 | 1.156383 | 0.151424 | 0.00004035 |
+| 50 | 1.156021 | 0.151722 | 0.00004035 |
 
-`refund_issued`, `cancelled`, identifiers, and timestamps are excluded as targets or leakage.
-
-| Model | MAE (minutes) | RMSE (minutes) | R2 |
-| --- | --- | --- | --- |
-| Mean baseline | 11.3617 | 14.7496 | -7.76214e-05 |
-| Linear regression | 4.12077 | 5.52127 | 0.859864 |
-| Random forest | 4.41149 | 5.84393 | 0.843007 |
-| Selected model | Linear regression | 4.12077 |
-
-## 2. Cancellation-risk classification
-
-`refund_issued` and `delivery_time_min` are excluded from cancellation features.
-
-| Model | ROC-AUC | PR-AUC | Precision | Recall | TN | FP | FN | TP |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Logistic regression | 0.812109 | 0.323592 | 0.162921 | 0.738854 | 1639 | 596 | 41 | 116 |
-| Random forest | 0.777458 | 0.289052 | 0.281915 | 0.33758 | 2100 | 135 | 104 | 53 |
-
-## 3. Restaurant recommendations
-
-A mean-centered Truncated SVD collaborative filter is trained on the 80/20 interaction split.
-
-| Metric | Value |
-| --- | --- |
-| rmse | 1.28468 |
-| precision_at_5 | 0 |
-| recall_at_5 | 0 |
-
-Example recommendations:
-
-| User | Top 5 restaurant IDs |
-| --- | --- |
-| 1 | 9, 8, 57, 10, 46 |
-| 4 | 9, 10, 57, 8, 64 |
-| 6 | 9, 57, 67, 8, 10 |
-| 7 | 9, 8, 67, 57, 10 |
-| 9 | 67, 57, 10, 7, 8 |
-
-## 4. Basket anomaly detection
-
-Isolation Forest uses basket size, value, distance, preparation time, and rider load.
-
-| Metric | Value |
-| --- | --- |
-| roc_auc | 0.999837 |
-| average_precision | 0.982619 |
-| precision_at_120 | 0.216667 |
-| flagged_rows | 35 |
-
-## 5. Support ticket classification
-
-| Model | Test accuracy |
-| --- | --- |
-| Majority baseline | 0.183333 |
-| Multinomial Naive Bayes | 1 |
-| Linear SVM | 1 |
-
-## 6. Policy retrieval assistant
-
-| Metric | Value |
-| --- | --- |
-| retrieval_top1_accuracy | 0.6875 |
-| retrieved_correct | 11 |
-| retrieval_total | 16 |
-
-The retriever is grounded only in `data/help_center.json`; it returns the top policy document and should not invent a policy.
+## Test comparison
+- Neural PR-AUC: 0.2217
+- Neural precision/recall/cost: 0.1500 / 0.5924 / 6515.47 INR per 1,000 orders
+- Serve the tree model unless the cost-recall comparison favors the network; the tree is preferable when close because it is more interpretable and easier to operate. This provisional recommendation uses the fixed Stage 2 cost threshold and does not tune on test.
